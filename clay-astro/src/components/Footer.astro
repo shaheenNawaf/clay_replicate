@@ -1,0 +1,207 @@
+---
+// Footer component for Clay homepage
+interface FooterLink {
+  title: string;
+  links: Array<{ text: string; href: string }>;
+}
+
+const footerLinks: FooterLink[] = [
+  {
+    title: "Product",
+    links: [
+      { text: "Audiences", href: "/audiences" },
+      { text: "Data marketplace", href: "/integrations" },
+      { text: "Signals and Intent", href: "/signals" },
+      { text: "Waterfall", href: "/waterfall-enrichment" },
+      { text: "Claygents", href: "/claygent" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      { text: "Outbound", href: "/solutions/outbound" },
+      { text: "Inbound", href: "/solutions/inbound" },
+      { text: "Account-based marketing", href: "/solutions/abm" },
+      { text: "Sales", href: "/solutions/sales" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { text: "Blog", href: "/blog" },
+      { text: "University", href: "https://university.clay.com/" },
+      { text: "Help center", href: "/help" },
+      { text: "Community", href: "/community" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { text: "About", href: "/about" },
+      { text: "Careers", href: "/careers" },
+      { text: "Contact", href: "/contact" },
+    ],
+  },
+];
+---
+
+<footer class="section_footer" data-mode="dark">
+  <div class="footer-action_intro">
+    <div class="footer-action_title">
+      <h2>Turn your growth ideas into reality today</h2>
+    </div>
+    <div class="footer-action_description">
+      <p>Start for free today. No credit card required.</p>
+    </div>
+    <div class="flex-row flex-gap-sm flex-x-center flex-col">
+      <a class="btn w-inline-block" 
+         href="https://app.clay.com/signup?source=footer" 
+         target="_blank"
+         data-button="" 
+         element_location="solution_footer">
+        <div>Start free trial<br/></div>
+        <div class="btn_icon-track u-position-relative overflow-hidden">
+          <div class="btn-icon u-position-absolute">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <div class="btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+      <a class="btn w-inline-block cc-secondary u-w-100" 
+         href="/demo" 
+         data-button="" 
+         element_location="solutions_footer">
+        <div>Get a demo</div>
+        <div class="btn_icon-track u-position-relative overflow-hidden">
+          <div class="btn-icon u-position-absolute">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <div class="btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer_stack">
+    <div class="footer_wrapper">
+      <div class="footer_links-grid">
+        {footerLinks.map((section) => (
+          <div class="footer_link-section">
+            <h4 class="footer_section-title">{section.title}</h4>
+            <ul class="footer_links-list w-list-unstyled">
+              {section.links.map((link) => (
+                <li class="footer_link-item">
+                  <a href={link.href} class="footer_link">{link.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="footer_bottom">
+        <div class="footer_social">
+          <a href="https://www.linkedin.com/company/grow-with-clay/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@GrowWithClay" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+        <div class="footer_legal">
+          <p>&copy; {new Date().getFullYear()} Clay. All rights reserved.</p>
+          <div class="footer_legal-links">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .section_footer {
+    padding: 4rem 0 2rem;
+  }
+  .footer_links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .footer_section-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer_links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer_link-item {
+    margin-bottom: 0.5rem;
+  }
+  .footer_link {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .footer_link:hover {
+    opacity: 1;
+  }
+  .footer_bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer_social {
+    display: flex;
+    gap: 1rem;
+  }
+  .footer_social a {
+    color: inherit;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .footer_social a:hover {
+    opacity: 1;
+  }
+  .footer_legal {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+    opacity: 0.7;
+  }
+  .footer_legal-links {
+    display: flex;
+    gap: 1rem;
+  }
+  .footer_legal-links a {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

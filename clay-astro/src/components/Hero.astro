@@ -1,0 +1,64 @@
+---
+// Hero section component for Clay homepage
+interface HeroProps {
+  title?: string;
+  subtitle?: string;
+  description?: string;
+}
+
+const { 
+  title = "Build systems to grow revenue",
+  subtitle = "GTM infrastructure for modern teams",
+  description = "Access 150+ premium data sources and AI research agents in one platform, then automate growth workflows to turn insights into revenue."
+} = Astro.props;
+---
+
+<section class="section_hero">
+  <div class="container-regular">
+    <div class="hero_wrap">
+      <!-- Hero Content -->
+      <div class="hero_content">
+        <div class="eyebrow u-mb-0">{subtitle}</div>
+        <h1 class="heading-style-h1 u-text-balance">{title}</h1>
+        <p class="paragraph_0-7 u-mt-1 u-mb-2">{description}</p>
+        
+        <!-- CTA Buttons -->
+        <div class="flex-row flex-gap-sm flex-x-center flex-col">
+          <a class="btn w-inline-block" 
+             href="https://app.clay.com/signup?source=website" 
+             data-button="" 
+             element_location="homepage_hero">
+            <div>Start free trial<br/></div>
+            <div class="btn_icon-track u-position-relative overflow-hidden">
+              <div class="btn-icon u-position-absolute">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+              <div class="btn-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+          <a class="btn w-inline-block cc-secondary" 
+             href="/demo" 
+             data-button="" 
+             element_location="homepage_hero">
+            <div>Get a demo</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Media/Visual -->
+      <div class="hero_media">
+        <div class="hero_video-wrap">
+          <video autoplay loop muted playsinline class="hero_video">
+            <source src="https://assets.clayrun.dev/Homepage%20Hero.mp4" type="video/mp4"/>
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
