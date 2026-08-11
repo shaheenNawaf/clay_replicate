@@ -1,0 +1,57 @@
+---
+// Trusted By section - logos of companies using Clay
+interface Logo {
+  name: string;
+  imageUrl: string;
+}
+
+const logos: Logo[] = [
+  { name: "Vanta", imageUrl: "https://cdn.prod.website-files.com/61477f2c24a826836f969afe/65ba0d7e9b6c34f7f0a0a5e5_Vanta%20logo.svg" },
+  { name: "Intercom", imageUrl: "https://cdn.prod.website-files.com/61477f2c24a826836f969afe/65ba0d7ee8eb3e0a90a0a5e6_Intercom%20logo.svg" },
+  { name: "OpenAI", imageUrl: "https://cdn.prod.website-files.com/61477f2c24a826836f969afe/65ba0d7e9b6c34f7f0a0a5e7_OpenAI%20logo.svg" },
+  { name: "Notion", imageUrl: "https://cdn.prod.website-files.com/61477f2c24a826836f969afe/65ba0d7e9b6c34f7f0a0a5e8_Notion%20logo.svg" },
+  { name: "Pilot", imageUrl: "https://cdn.prod.website-files.com/61477f2c24a826836f969afe/65ba0d7e9b6c34f7f0a0a5e9_Pilot%20logo.svg" },
+];
+---
+
+<section class="section_trusted-by">
+  <div class="container-regular">
+    <div class="trusted-wrap">
+      <p class="eyebrow u-text-center u-mb-1">Trusted by revenue teams at</p>
+      <div class="logo-grid">
+        {logos.map((logo) => (
+          <div class="logo-item">
+            <img 
+              src={logo.imageUrl} 
+              alt={`${logo.name} logo`} 
+              loading="lazy"
+              class="logo-image"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section_trusted-by {
+    padding: 3rem 0;
+  }
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+  }
+  .logo-image {
+    max-height: 40px;
+    width: auto;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .logo-image:hover {
+    opacity: 1;
+  }
+</style>
